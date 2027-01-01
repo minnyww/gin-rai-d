@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: #0D181C;
+  --color-teal: #1BB7BD;
+  --color-teal-deep: #14999E;
+  --color-skywash: #EEF9FA;
+  --color-pastel-cream: #FBF0DA;
+  --color-pastel-pink: #FCE9E7;
+  --color-pastel-blue: #E6F0F8;
+  --color-pastel-mint: #E2F4EA;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #0D181C;
+  --card: #FFFFFF;
+  --card-foreground: #0D181C;
+  --popover: #FFFFFF;
+  --popover-foreground: #0D181C;
+  --primary: #1BB7BD;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EEF9FA;
+  --secondary-foreground: #0D181C;
+  --muted: #F3F6F7;
+  --muted-foreground: #5B6B71;
+  --accent: #E2F6F7;
+  --accent-foreground: #0D181C;
+  --destructive: #D94848;
+  --destructive-foreground: #FFFFFF;
+  --border: #E5ECEF;
+  --input: #E5ECEF;
+  --ring: #1BB7BD;
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #1BB7BD;
+    color: #FFFFFF;
+  }
+}
+
+/* Clean utility for horizontal pill scrolling on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area padding for iOS notch / home indicator */
+.pb-safe-dock {
+  padding-bottom: max(5.75rem, calc(env(safe-area-inset-bottom) + 5rem));
+}
