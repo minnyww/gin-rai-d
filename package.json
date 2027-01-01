@@ -5,7 +5,7 @@
   "main": "server.mjs",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "start": "node server.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"

@@ -161,11 +161,20 @@ export async function fetchPublicPromotions(): Promise<Promotion[]> {
       const { promotions } = await fetchAdminPromotionsWithSha(token)
       return promotions
     } catch {
-      // Fallback to public read endpoints if token is expired/invalid
+      // Fallback to static CDN snapshot if token is expired/invalid
     }
   }
 
-  // Primary: raw.githubusercontent.com (no rate limit, CDN)
+  // Primary: build-time pre-rendered static JSON on Edge CDN (zero API limit, 0ms DB cost)
+  const staticRes = await fetch('/promotions.json', { cache: 'no-cache' })
+  if (staticRes.ok) {
+    const contentType = staticRes.headers.get('content-type') || ''
+    if (contentType.includes('application/json')) {
+      return (await staticRes.json()) as Promotion[]
+    }
+  }
+
+  // Fallback: raw.githubusercontent.com
   const rawRes = await fetch(
     `${RAW_DB_URL}?t=${Math.floor(Date.now() / 60000)}`,
     { cache: 'no-store' }
@@ -174,7 +183,7 @@ export async function fetchPublicPromotions(): Promise<Promotion[]> {
     return parsePromotionsMarkdown(await rawRes.text())
   }
 
-  // Fallback: GitHub Contents API raw mode (always immediate, no CDN 404 lag)
+  // Last fallback: GitHub Contents API raw mode
   const apiRes = await fetch(`${GITHUB_API_DB_URL}?ref=${GITHUB_BRANCH}`, {
     cache: 'no-store',
     headers: {
@@ -182,7 +191,7 @@ export async function fetchPublicPromotions(): Promise<Promotion[]> {
     },
   })
   if (!apiRes.ok) {
-    throw new Error(`โหลดข้อมูลจาก GitHub ไม่สำเร็จ (HTTP ${apiRes.status})`)
+    throw new Error(`โหลดข้อมูลไม่สำเร็จ (HTTP ${apiRes.status})`)
   }
   return parsePromotionsMarkdown(await apiRes.text())
 }
