@@ -83,3 +83,25 @@ featured: true
 active: true
 terms:
   - สิทธิ์คงเหลือและสาขาที่ร่วมรายการขึ้นอยู่กับเงื่อนไขในแอป ShopeeFood
+
+---
+
+id: grab-stack-all
+title: GrabFood ลดซ้อนได้หลายต่อ ทุกร้านที่ร่วมรายการ
+subtitle: ตัวอย่างในภาพจากยอด 246 บาท ลดซ้อนค่าส่ง + 30% + 10% เหลือจ่ายจริง 151 บาท (ประหยัด 95 บาท)
+platform: GrabFood
+category: ข้าวและจานเดียว
+discountLabel: ลดซ้อน
+discountSummary: ประหยัด 95฿
+minSpend: 150
+link: https://app.grab.com/s/bATHqlDW
+imageUrl: /images/grab-stack.jpg
+pastel: mint
+expiresAt:
+featured: true
+active: true
+terms:
+  - ส่งฟรีลด 15 บาท เมื่อสั่งขั้นต่ำ 150 บาท (Bangkok)
+  - ลด 30% สูงสุด 60 บาท
+  - ลดซ้อนเพิ่ม 10% สูงสุด 100 บาท
+  - ตัวอย่างบิลจริง: ยอด 235 + ค่าส่ง 11 = 246 บาท ลดรวม 95 บาท เหลือจ่าย 151 บาท
