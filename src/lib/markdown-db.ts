@@ -166,7 +166,9 @@ export async function fetchPublicPromotions(): Promise<Promotion[]> {
   }
 
   // Primary: build-time pre-rendered static JSON on Edge CDN (zero API limit, 0ms DB cost)
-  const staticRes = await fetch('/promotions.json', { cache: 'no-cache' })
+  const staticRes = await fetch(`/promotions.json?t=${Math.floor(Date.now() / 30000)}`, {
+    cache: 'no-store',
+  })
   if (staticRes.ok) {
     const contentType = staticRes.headers.get('content-type') || ''
     if (contentType.includes('application/json')) {

@@ -47,8 +47,12 @@ const server = http.createServer((req, res) => {
       urlPath.startsWith('/logos/')
     ) {
       res.setHeader('Cache-Control', 'public, max-age=604800, immutable')
-    } else if (ext === '.html') {
-      res.setHeader('Cache-Control', 'no-cache')
+    } else if (
+      ext === '.html' ||
+      urlPath === '/promotions.json' ||
+      urlPath === '/llms.txt'
+    ) {
+      res.setHeader('Cache-Control', 'no-cache, max-age=0, must-revalidate')
     }
 
     res.writeHead(200)
