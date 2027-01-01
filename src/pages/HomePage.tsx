@@ -108,7 +108,7 @@ export function HomePage() {
                 วันนี้จะสั่งอะไรกินดี?
               </h1>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                รวมโค้ดลดและโปรส่งฟรีที่ยังกดใช้ได้จริง กดเลือกแล้วเปิดลิงก์โปรได้เลย
+                รวมโค้ดลดและโปรส่งฟรี
               </p>
             </div>
 

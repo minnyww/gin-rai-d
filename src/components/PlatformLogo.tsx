@@ -1,12 +1,10 @@
-import { Store } from 'lucide-react'
 import type { PromoPlatform } from '@/types/promo'
 import { cn } from '@/lib/utils'
 
-const LOGO_MAP: Partial<Record<PromoPlatform, string>> = {
-  GrabFood: '/logos/grab.png',
-  'LINE MAN': '/logos/lineman.png',
-  ShopeeFood: '/logos/shopee.png',
-  Robinhood: '/logos/robinhood.png',
+const LOGO_MAP: Record<PromoPlatform, string> = {
+  GrabFood: '/logos/grab.jpg',
+  'LINE MAN': '/logos/lineman.jpg',
+  ShopeeFood: '/logos/shopee.jpg',
 }
 
 interface PlatformLogoProps {
@@ -15,31 +13,15 @@ interface PlatformLogoProps {
 }
 
 /**
- * Renders the real brand logo image for each food delivery platform.
+ * Renders the real official app icon for each food delivery platform.
  */
 export function PlatformLogo({ platform, className }: PlatformLogoProps) {
-  const src = LOGO_MAP[platform]
-
-  if (!src) {
-    return (
-      <span
-        aria-hidden
-        className={cn(
-          'inline-flex size-4 shrink-0 items-center justify-center rounded-md bg-primary text-white',
-          className
-        )}
-      >
-        <Store className="size-2.5" />
-      </span>
-    )
-  }
-
   return (
     <img
-      src={src}
+      src={LOGO_MAP[platform]}
       alt=""
       aria-hidden="true"
-      className={cn('size-4 shrink-0 rounded-md object-contain', className)}
+      className={cn('size-4 shrink-0 rounded-md object-cover', className)}
     />
   )
 }

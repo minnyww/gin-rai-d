@@ -64,7 +64,7 @@ export function parsePromotionsMarkdown(markdown: string): Promotion[] {
 
     const platform = PLATFORMS.includes(record.platform as PromoPlatform)
       ? (record.platform as PromoPlatform)
-      : 'ร้านตรง'
+      : 'GrabFood'
     const category = CATEGORIES.includes(record.category as PromoCategory)
       ? (record.category as PromoCategory)
       : 'ข้าวและจานเดียว'

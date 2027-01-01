@@ -22,7 +22,7 @@ export function SeoSchema({ promotions }: SeoSchemaProps) {
           url: origin,
           inLanguage: 'th-TH',
           description:
-            'รวมโปรโมชั่นสั่งอาหารเดลิเวอรี่ โค้ดส่วนลด GrabFood, LINE MAN, ShopeeFood, Robinhood และร้านตรง กดเปิดลิงก์โปรได้ทันที',
+            'รวมโปรโมชั่นสั่งอาหารเดลิเวอรี่ โค้ดส่วนลด GrabFood, LINE MAN และ ShopeeFood',
         },
         {
           '@type': 'ItemList',

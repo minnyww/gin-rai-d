@@ -1,9 +1,4 @@
-export type PromoPlatform =
-  | 'GrabFood'
-  | 'LINE MAN'
-  | 'ShopeeFood'
-  | 'Robinhood'
-  | 'ร้านตรง'
+export type PromoPlatform = 'GrabFood' | 'LINE MAN' | 'ShopeeFood'
 
 export type PromoCategory =
   | 'ข้าวและจานเดียว'
@@ -39,8 +34,6 @@ export const PLATFORMS: PromoPlatform[] = [
   'GrabFood',
   'LINE MAN',
   'ShopeeFood',
-  'Robinhood',
-  'ร้านตรง',
 ]
 
 export const CATEGORIES: PromoCategory[] = [

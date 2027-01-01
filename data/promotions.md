@@ -70,49 +70,6 @@ terms:
 
 ---
 
-id: promo-krapao-robinhood
-title: ข้าวกะเพราไข่ดาว ส่งฟรีไม่ขั้นต่ำ
-subtitle: มื้อด่วนราคาประหยัด สั่งกล่องเดียวก็ส่งฟรีกับร้านอาหารตามสั่งใกล้ตัว
-platform: Robinhood
-category: ข้าวและจานเดียว
-discountLabel: ส่งฟรี 0฿
-discountSummary: ร้านใกล้บ้าน
-minSpend: 0
-link: https://www.robinhood.co.th/
-imageUrl: https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=640&q=80
-pastel: cream
-expiresAt: 2027-01-10
-featured: false
-active: true
-terms:
-  - ไม่ต้องกรอกโค้ด ระบบหักค่าส่งให้ที่หน้าชำระเงิน
-  - ใช้ได้กับร้านระยะไม่เกิน 4 กิโลเมตรจากจุดส่ง
-  - สิทธิ์ส่งฟรีมีจำนวนจำกัดต่อวัน แนะนำให้สั่งก่อนเที่ยง
-
----
-
-id: promo-matcha-direct
-title: มัทฉะลาเต้คู่ครัวซองต์ 119 บาท
-subtitle: สั่งตรงกับร้านเบเกอรี่ใกล้บ้าน ได้ทั้งแก้วเย็นและครัวซองต์เนยสดอบใหม่
-platform: ร้านตรง
-category: กาแฟและขนม
-discountLabel: ชุด 119฿
-discountSummary: ประหยัด 50฿
-code: MORNING119
-minSpend: 0
-link: https://line.me/
-imageUrl: https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=640&q=80
-pastel: mint
-expiresAt: 2027-01-25
-featured: true
-active: true
-terms:
-  - สั่งได้ตั้งแต่เปิดร้านจนถึง 14:00 น. ทุกวัน
-  - เลือกเปลี่ยนเป็นนมโอ๊ตเพิ่ม 15 บาท
-  - กดเปิดลิงก์เพื่อทักสั่งผ่านแชตร้านค้าได้เลย
-
----
-
 id: promo-noodle-grab
 title: ราเมนและก๋วยเตี๋ยวต้มยำ ลด 60 บาท
 subtitle: เย็นนี้ไม่อยากกินข้าว กดชามร้อนพร้อมไข่ยางมะตูม ลดทันทียอดครบ 199 บาท
