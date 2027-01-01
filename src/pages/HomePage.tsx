@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react'
 import { LayoutGroup, motion } from 'framer-motion'
-import { RefreshCw, Search, X } from 'lucide-react'
+import { Bookmark, RefreshCw, Search, X } from 'lucide-react'
 import { toast } from 'sonner'
-import { FloatingDock } from '@/components/FloatingDock'
 import { PlatformLogo } from '@/components/PlatformLogo'
 import { PromoCard } from '@/components/PromoCard'
 import { PromoDetailSheet } from '@/components/PromoDetailSheet'
@@ -87,10 +86,10 @@ export function HomePage() {
   }
 
   return (
-    <div className="min-h-dvh bg-white pb-safe-dock">
+    <div className="min-h-dvh bg-white pb-12">
       <SeoSchema promotions={allPromos} />
 
-      {/* Clean Flat Header Surface (No black notification banner) */}
+      {/* Clean Flat Header Surface */}
       <div className="bg-[#F3FAFA]">
         <div className="mx-auto max-w-5xl px-4 pt-4 pb-5 sm:px-6 sm:pt-5 sm:pb-6">
           <header className="flex items-center justify-between gap-3">
@@ -100,6 +99,31 @@ export function HomePage() {
             >
               กินไรดี
             </a>
+
+            <button
+              type="button"
+              onClick={() => setSavedOpen(true)}
+              aria-label={`ที่บันทึกไว้ ${savedPromos.length} โปร`}
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-ink px-3 text-white shadow-[0_6px_18px_rgba(13,24,28,0.14)] transition-transform hover:bg-ink/90 active:scale-[0.97] cursor-pointer"
+            >
+              <Bookmark className="size-4 text-[#70EDF1]" />
+              <span className="text-xs font-semibold">ที่บันทึก</span>
+              {savedPromos.length > 0 && (
+                <div className="hidden sm:flex -space-x-2">
+                  {savedPromos.slice(0, 3).map((item) => (
+                    <img
+                      key={item.id}
+                      src={item.imageUrl}
+                      alt=""
+                      className="size-5 rounded-full border border-ink object-cover bg-white"
+                    />
+                  ))}
+                </div>
+              )}
+              <span className="inline-flex min-w-5 h-5 items-center justify-center rounded-full bg-white/15 px-1.5 text-[11px] font-bold tabular-nums">
+                {savedPromos.length}
+              </span>
+            </button>
           </header>
 
           <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
@@ -285,11 +309,6 @@ export function HomePage() {
           </p>
         </footer>
       </main>
-
-      <FloatingDock
-        savedPromos={savedPromos}
-        onOpenSaved={() => setSavedOpen(true)}
-      />
 
       <PromoDetailSheet
         promo={selectedPromo}
