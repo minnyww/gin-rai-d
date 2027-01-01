@@ -161,18 +161,30 @@ export async function fetchPublicPromotions(): Promise<Promotion[]> {
       const { promotions } = await fetchAdminPromotionsWithSha(token)
       return promotions
     } catch {
-      // Fallback to public raw endpoint if token is expired/invalid
+      // Fallback to public read endpoints if token is expired/invalid
     }
   }
 
-  const res = await fetch(`${RAW_DB_URL}?t=${Math.floor(Date.now() / 60000)}`, {
-    cache: 'no-store',
-  })
-  if (!res.ok) {
-    throw new Error(`โหลดข้อมูลจาก GitHub ไม่สำเร็จ (HTTP ${res.status})`)
+  // Primary: raw.githubusercontent.com (no rate limit, CDN)
+  const rawRes = await fetch(
+    `${RAW_DB_URL}?t=${Math.floor(Date.now() / 60000)}`,
+    { cache: 'no-store' }
+  )
+  if (rawRes.ok) {
+    return parsePromotionsMarkdown(await rawRes.text())
   }
-  const markdown = await res.text()
-  return parsePromotionsMarkdown(markdown)
+
+  // Fallback: GitHub Contents API raw mode (always immediate, no CDN 404 lag)
+  const apiRes = await fetch(`${GITHUB_API_DB_URL}?ref=${GITHUB_BRANCH}`, {
+    cache: 'no-store',
+    headers: {
+      Accept: 'application/vnd.github.raw+json',
+    },
+  })
+  if (!apiRes.ok) {
+    throw new Error(`โหลดข้อมูลจาก GitHub ไม่สำเร็จ (HTTP ${apiRes.status})`)
+  }
+  return parsePromotionsMarkdown(await apiRes.text())
 }
 
 export async function fetchAdminPromotionsWithSha(
