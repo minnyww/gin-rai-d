@@ -114,15 +114,17 @@ export function PromoDetailSheet({
                       <span className="text-[11px] font-bold text-ink">
                         {(() => {
                           const d = daysRemaining(promo.expiresAt)
-                          if (d === null) return 'ไม่มีวันหมดเขต'
+                          if (d === null) return 'ไม่จำกัดวัน'
                           if (d < 0) return 'หมดเขตแล้ว'
                           if (d === 0) return 'วันสุดท้าย'
                           return `เหลือ ${d} วัน`
                         })()}
                       </span>
-                      <span className="text-[10px] text-muted-foreground">
-                        ถึง {formatThaiDate(promo.expiresAt)}
-                      </span>
+                      {promo.expiresAt && (
+                        <span className="text-[10px] text-muted-foreground">
+                          ถึง {formatThaiDate(promo.expiresAt)}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -170,9 +172,11 @@ export function PromoDetailSheet({
                   </div>
                 </div>
 
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {promo.subtitle}
-                </p>
+                {promo.subtitle && (
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {promo.subtitle}
+                  </p>
+                )}
 
                 {promo.code && (
                   <div className="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-primary/50 bg-skywash px-4 py-3">
@@ -204,22 +208,26 @@ export function PromoDetailSheet({
                   </div>
                 )}
 
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl bg-muted/70 px-4 py-3">
-                    <div className="text-[11px] text-muted-foreground">ยอดขั้นต่ำ</div>
-                    <div className="text-sm font-bold text-ink">
-                      {promo.minSpend > 0
-                        ? `${promo.minSpend.toLocaleString('th-TH')} บาท`
-                        : 'ไม่กำหนดขั้นต่ำ'}
-                    </div>
+                {(promo.minSpend > 0 || promo.expiresAt) && (
+                  <div className="grid grid-cols-2 gap-3">
+                    {promo.minSpend > 0 && (
+                      <div className="rounded-2xl bg-muted/70 px-4 py-3">
+                        <div className="text-[11px] text-muted-foreground">ยอดขั้นต่ำ</div>
+                        <div className="text-sm font-bold text-ink">
+                          {promo.minSpend.toLocaleString('th-TH')} บาท
+                        </div>
+                      </div>
+                    )}
+                    {promo.expiresAt && (
+                      <div className="rounded-2xl bg-muted/70 px-4 py-3">
+                        <div className="text-[11px] text-muted-foreground">หมดเขต</div>
+                        <div className="text-sm font-bold text-ink">
+                          {formatThaiDate(promo.expiresAt)}
+                        </div>
+                      </div>
+                    )}
                   </div>
-                  <div className="rounded-2xl bg-muted/70 px-4 py-3">
-                    <div className="text-[11px] text-muted-foreground">หมดเขต</div>
-                    <div className="text-sm font-bold text-ink">
-                      {formatThaiDate(promo.expiresAt)}
-                    </div>
-                  </div>
-                </div>
+                )}
 
                 {promo.terms.length > 0 && (
                   <div className="flex flex-col gap-2">
