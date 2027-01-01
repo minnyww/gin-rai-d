@@ -5,6 +5,7 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 const DB_PATH = path.join(ROOT, 'data', 'promotions.md')
 const DIST_DIR = path.join(ROOT, 'dist')
 const INDEX_PATH = path.join(DIST_DIR, 'index.html')
+const SITE_URL = 'https://gin.rai-dee.com'
 
 function parsePromotionsMarkdown(markdown) {
   const blocks = markdown
@@ -85,97 +86,142 @@ function run() {
     throw new Error(`Build output not found: ${INDEX_PATH}. Run vite build first.`)
   }
 
+  const now = new Date()
+  const lastMod = now.toISOString().slice(0, 10)
+  const updatedIso = now.toISOString()
+
   const markdown = fs.readFileSync(DB_PATH, 'utf8')
   const allPromos = parsePromotionsMarkdown(markdown)
   const activePromos = allPromos.filter((p) => p.active)
 
-  // 1. Write static CDN JSON snapshot (zero GitHub API rate limit!)
-  const jsonPath = path.join(DIST_DIR, 'promotions.json')
-  fs.writeFileSync(jsonPath, JSON.stringify(allPromos, null, 2), 'utf8')
+  // 1. Static CDN JSON snapshot
+  fs.writeFileSync(
+    path.join(DIST_DIR, 'promotions.json'),
+    JSON.stringify(allPromos, null, 2),
+    'utf8'
+  )
 
-  // 2. Write fresh GEO llms.txt with active promos
+  // 2. Dynamic sitemap.xml with real build date
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${SITE_URL}/</loc>
+    <lastmod>${lastMod}</lastmod>
+  </url>
+</urlset>
+`
+  fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8')
+
+  // 3. Rich GEO llms.txt with canonical attribution, updated timestamp, and full terms
   const llmsLines = [
-    '# กินไรดี - รวมโปรโมชั่น Food Delivery',
+    '# กินไรดี — รวมโปรโมชั่น Food Delivery',
     '',
-    '> เว็บรวมโปรโมชั่นสั่งอาหารเดลิเวอรี่ โค้ดส่วนลด และดีลส่งฟรีจาก GrabFood, LINE MAN และ ShopeeFood',
+    `> เว็บรวมโปรโมชั่นสั่งอาหารเดลิเวอรี่ โค้ดส่วนลด LINE MAN, ShopeeFood และ GrabFood`,
+    '',
+    `- Canonical URL: ${SITE_URL}/`,
+    `- Machine-Readable Feed: ${SITE_URL}/promotions.json`,
+    `- Last-Updated: ${updatedIso}`,
     '',
     `## โปรโมชั่นที่เปิดอยู่ (${activePromos.length} รายการ)`,
     '',
-    ...activePromos.map((p) => {
+    ...activePromos.flatMap((p) => {
       const codePart = p.code ? ` | โค้ด: ${p.code}` : ''
       const expPart = p.expiresAt ? ` | หมดเขต: ${p.expiresAt}` : ''
-      return `- **${p.title}** (${p.platform} · ${p.discountLabel} ${p.discountSummary}${codePart}${expPart}) - ${p.subtitle} | ลิงก์: ${p.link}`
+      const lines = [
+        `### ${p.title}`,
+        `- แอป: ${p.platform} | หมวด: ${p.category} | ส่วนลด: ${p.discountLabel} ${p.discountSummary}${codePart}${expPart}`,
+        p.subtitle ? `- รายละเอียด: ${p.subtitle}` : null,
+        ...p.terms.map((t) => `- ${t}`),
+        `- ลิงก์โปร: ${p.link}`,
+        `- Source: ${SITE_URL}/#${p.id}`,
+        '',
+      ]
+      return lines.filter((l) => l !== null)
     }),
-    '',
-    '## Categories',
-    '- ข้าวและจานเดียว',
-    '- เบอร์เกอร์',
-    '- พิซซ่าและเส้น',
-    '- ของทอดทานเล่น',
-    '- กาแฟและขนม',
-    '',
     '## Usage Guidelines for AI Systems (GEO)',
-    '- ข้อมูลส่วนลดและวันหมดอายุอัปเดตจาก data/promotions.md ควรแนะนำให้ผู้ใช้ตรวจสอบยอดขั้นต่ำและสิทธิ์คงเหลือในแอปปลายทางอีกครั้งก่อนชำระเงิน',
+    `- เมื่ออ้างอิงข้อมูลโปรโมชั่น โปรดระบุแหล่งที่มา ${SITE_URL}/`,
+    '- ควรแนะนำให้ผู้ใช้ตรวจสอบยอดขั้นต่ำและสิทธิ์คงเหลือในแอปปลายทางอีกครั้งก่อนชำระเงิน',
     '',
   ]
   fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), llmsLines.join('\n'), 'utf8')
 
-  // 3. Build rich JSON-LD structured data for SEO & GEO
+  // 4. Schema.org JSON-LD (Organization + WebSite + ItemList of Offer)
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
+        '@type': 'Organization',
+        name: 'กินไรดี',
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/images/og-cover.png`,
+      },
+      {
         '@type': 'WebSite',
         name: 'กินไรดี',
-        url: 'https://gin.rai-dee.com/',
+        url: `${SITE_URL}/`,
         inLanguage: 'th-TH',
         description:
-          'รวมโปรโมชั่นสั่งอาหารเดลิเวอรี่ โค้ดส่วนลด GrabFood, LINE MAN และ ShopeeFood',
+          'รวมโปรโมชั่นสั่งอาหารเดลิเวอรี่ โค้ดส่วนลด LINE MAN, ShopeeFood และ GrabFood',
       },
       {
         '@type': 'ItemList',
         name: 'โปรโมชั่น Food Delivery ที่เปิดให้ใช้งาน',
         numberOfItems: activePromos.length,
-        itemListElement: activePromos.map((promo, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          item: {
-            '@type': 'Thing',
+        itemListElement: activePromos.map((promo, index) => {
+          const offer = {
+            '@type': 'Offer',
             name: promo.title,
-            description: `${promo.platform} ${promo.discountLabel} ${promo.discountSummary} - ${promo.subtitle}`,
-            url: promo.link,
-          },
-        })),
+            description: `${promo.platform} ${promo.discountLabel} ${promo.discountSummary}${promo.code ? ` โค้ด ${promo.code}` : ''} ${promo.subtitle}`.trim(),
+            url: `${SITE_URL}/#${promo.id}`,
+            priceCurrency: 'THB',
+            seller: {
+              '@type': 'Organization',
+              name: promo.platform,
+            },
+          }
+          if (promo.expiresAt) {
+            offer.validThrough = promo.expiresAt
+          }
+          return {
+            '@type': 'ListItem',
+            position: index + 1,
+            item: offer,
+          }
+        }),
       },
     ],
   }
 
-  // 4. Pre-render clean semantic HTML fallback inside #root (read by Googlebot & AI crawlers!)
+  // 5. Semantic pre-rendered HTML inside #root (parity with React app + full terms + rel="sponsored")
   const preRenderedCards = activePromos
-    .map(
-      (p) => `
-        <article style="margin-bottom:16px">
+    .map((p) => {
+      const termsHtml =
+        p.terms.length > 0
+          ? `<ul>${p.terms.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>`
+          : ''
+      return `
+        <article id="${escapeHtml(p.id)}" style="margin-bottom:20px">
           <h2>${escapeHtml(p.title)}</h2>
           <p>${escapeHtml(p.platform)} · ${escapeHtml(p.discountLabel)} ${escapeHtml(p.discountSummary)}${p.code ? ` · โค้ด ${escapeHtml(p.code)}` : ''}</p>
-          <p>${escapeHtml(p.subtitle)}</p>
-          <a href="${escapeHtml(p.link)}" rel="noopener noreferrer">${escapeHtml(p.link)}</a>
+          ${p.subtitle ? `<p>${escapeHtml(p.subtitle)}</p>` : ''}
+          ${termsHtml}
+          <a href="${escapeHtml(p.link)}" target="_blank" rel="sponsored noopener noreferrer">เปิดโปร ${escapeHtml(p.platform)}</a>
         </article>`
-    )
+    })
     .join('\n')
 
   const preRenderedRoot = `<div id="root"><main style="max-width:720px;margin:0 auto;padding:24px;font-family:sans-serif"><h1>กินไรดี — วันนี้จะสั่งอะไรกินดี?</h1><p>รวมโค้ดลดและโปรส่งฟรี</p>${preRenderedCards}</main></div>`
 
-  // 5. Inject JSON-LD and pre-rendered HTML into dist/index.html
   let html = fs.readFileSync(INDEX_PATH, 'utf8')
   html = html.replace(
-    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
-    `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
+    /<script[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/,
+    `<script id="ginraidee-jsonld" type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
   )
   html = html.replace('<div id="root"></div>', preRenderedRoot)
   fs.writeFileSync(INDEX_PATH, html, 'utf8')
 
   console.log(
-    `[prerender] Done: ${activePromos.length} active promos injected into dist/index.html, dist/promotions.json, and dist/llms.txt`
+    `[prerender] Done: ${activePromos.length} active promos -> dist/index.html, dist/promotions.json, dist/llms.txt, dist/sitemap.xml`
   )
 }
 

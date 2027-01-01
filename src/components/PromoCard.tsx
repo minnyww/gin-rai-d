@@ -1,4 +1,5 @@
 import { Bookmark, ExternalLink } from 'lucide-react'
+import { toast } from 'sonner'
 import { PlatformLogo } from '@/components/PlatformLogo'
 import { PASTEL_CONFIG, type Promotion } from '@/types/promo'
 import { cn, daysRemaining } from '@/lib/utils'
@@ -6,9 +7,9 @@ import { cn, daysRemaining } from '@/lib/utils'
 interface PromoCardProps {
   promo: Promotion
   isSaved: boolean
+  priority?: boolean
   onSelect: (promo: Promotion) => void
   onToggleSave: (id: string) => void
-  onOpenLink: (promo: Promotion) => void
 }
 
 const FALLBACK_IMAGE = '/images/promo-burger.jpg'
@@ -16,15 +17,15 @@ const FALLBACK_IMAGE = '/images/promo-burger.jpg'
 export function PromoCard({
   promo,
   isSaved,
+  priority = false,
   onSelect,
   onToggleSave,
-  onOpenLink,
 }: PromoCardProps) {
   const pastel = PASTEL_CONFIG[promo.pastel]
   const daysLeft = daysRemaining(promo.expiresAt)
 
   return (
-    <article className="group flex flex-col gap-2">
+    <article id={promo.id} className="group flex flex-col gap-2 scroll-mt-6">
       <div
         className={cn(
           'relative flex flex-col rounded-[26px] p-2.5 sm:p-3 transition-transform duration-200 group-hover:-translate-y-0.5',
@@ -63,7 +64,10 @@ export function PromoCard({
           <img
             src={promo.imageUrl}
             alt={promo.title}
-            loading="lazy"
+            width={180}
+            height={180}
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : 'auto'}
             onError={(e) => {
               const target = e.currentTarget
               if (!target.src.endsWith(FALLBACK_IMAGE)) {
@@ -74,7 +78,7 @@ export function PromoCard({
           />
         </button>
 
-        {/* Bottom White Pill with REAL Platform Logo */}
+        {/* Bottom White Pill with real sponsored <a> link */}
         <div className="relative z-20 mt-1 flex items-center justify-between gap-1.5 rounded-full bg-white p-1 pl-2 shadow-[0_4px_14px_rgba(13,24,28,0.06)]">
           <div className="flex min-w-0 items-center gap-1.5">
             <PlatformLogo platform={promo.platform} className="size-4.5 rounded-full" />
@@ -83,15 +87,17 @@ export function PromoCard({
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onOpenLink(promo)}
+          <a
+            href={promo.link}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            onClick={() => toast.success(`กำลังเปิดโปรจาก ${promo.platform}`)}
             aria-label={`เปิดลิงก์โปร ${promo.title}`}
-            className="inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-full bg-ink px-2 sm:px-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-primary cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-full bg-ink px-2 sm:px-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span className="hidden sm:inline">เปิด</span>
             <ExternalLink className="size-3.5 sm:size-3" />
-          </button>
+          </a>
         </div>
       </div>
 
@@ -105,7 +111,11 @@ export function PromoCard({
             {promo.title}
           </h3>
           <p className="mt-0.5 text-[11px] sm:text-[12px] text-muted-foreground">
-            {promo.minSpend > 0 ? `ขั้นต่ำ ${promo.minSpend}฿` : 'ไม่กำหนดขั้นต่ำ'}
+            {promo.code
+              ? `โค้ด ${promo.code}`
+              : promo.minSpend > 0
+                ? `ขั้นต่ำ ${promo.minSpend}฿`
+                : promo.discountSummary || 'แตะดูรายละเอียด'}
             {daysLeft !== null && daysLeft >= 0 ? ` · เหลือ ${daysLeft} วัน` : ''}
           </p>
         </button>

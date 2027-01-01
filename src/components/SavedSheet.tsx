@@ -171,14 +171,16 @@ export function SavedSheet({
                       </button>
 
                       <div className="flex shrink-0 items-center gap-1.5">
-                        <button
-                          type="button"
+                        <a
+                          href={promo.link}
+                          target="_blank"
+                          rel="sponsored noopener noreferrer"
                           onClick={() => onOpenLink(promo)}
                           aria-label={`เปิดลิงก์ ${promo.title}`}
-                          className="inline-flex size-9 items-center justify-center rounded-full bg-primary text-white hover:bg-teal-deep cursor-pointer"
+                          className="inline-flex size-9 items-center justify-center rounded-full bg-primary text-white hover:bg-teal-deep"
                         >
                           <ExternalLink className="size-4" />
-                        </button>
+                        </a>
                         <button
                           type="button"
                           onClick={() => onToggleSave(promo.id)}

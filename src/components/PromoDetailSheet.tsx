@@ -268,15 +268,16 @@ export function PromoDetailSheet({
                 />
               </button>
 
-              <Button
-                variant="ink"
-                size="lg"
+              <a
+                href={promo.link}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
                 onClick={() => onOpenLink(promo)}
-                className="flex-1"
+                className="inline-flex h-13 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-ink px-7 text-base font-semibold text-white transition-all duration-200 hover:bg-ink/90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <span>เปิดลิงก์โปรโมชั่น</span>
-                <ExternalLink data-icon="inline-end" className="size-4" />
-              </Button>
+                <ExternalLink className="size-4" />
+              </a>
             </div>
           </motion.div>
         </div>

@@ -1,0 +1,10 @@
+{
+  "name": "กินไรดี",
+  "short_name": "กินไรดี",
+  "description": "รวมโปรเดลิเวอรี่และโค้ดลดอาหารวันนี้",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0D181C",
+  "lang": "th"
+}

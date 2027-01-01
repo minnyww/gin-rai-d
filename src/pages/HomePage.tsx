@@ -81,7 +81,6 @@ export function HomePage() {
   }
 
   const handleOpenLink = (promo: Promotion) => {
-    window.open(promo.link, '_blank', 'noopener,noreferrer')
     toast.success(`กำลังเปิดโปรจาก ${promo.platform}`)
   }
 
@@ -289,14 +288,14 @@ export function HomePage() {
             aria-label="รายการโปรโมชั่นอาหารเดลิเวอรี่"
             className="grid grid-cols-2 gap-x-3.5 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-7"
           >
-            {filteredPromos.map((promo) => (
+            {filteredPromos.map((promo, index) => (
               <PromoCard
                 key={promo.id}
                 promo={promo}
+                priority={index < 2}
                 isSaved={savedIds.includes(promo.id)}
                 onSelect={setSelectedPromo}
                 onToggleSave={handleToggleSave}
-                onOpenLink={handleOpenLink}
               />
             ))}
           </section>

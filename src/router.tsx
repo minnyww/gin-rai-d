@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react'
 import {
   Outlet,
   createRootRoute,
@@ -6,7 +7,10 @@ import {
 } from '@tanstack/react-router'
 import { Toaster } from 'sonner'
 import { HomePage } from '@/pages/HomePage'
-import { AdminPage } from '@/pages/AdminPage'
+
+const LazyAdminPage = lazy(() =>
+  import('@/pages/AdminPage').then((m) => ({ default: m.AdminPage }))
+)
 
 const rootRoute = createRootRoute({
   component: () => (
@@ -38,7 +42,17 @@ const indexRoute = createRoute({
 const adminRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/admin',
-  component: AdminPage,
+  component: () => (
+    <Suspense
+      fallback={
+        <div className="min-h-dvh flex items-center justify-center bg-[#F3FAFA] text-sm text-muted-foreground">
+          กำลังโหลด...
+        </div>
+      }
+    >
+      <LazyAdminPage />
+    </Suspense>
+  ),
 })
 
 const routeTree = rootRoute.addChildren([indexRoute, adminRoute])
