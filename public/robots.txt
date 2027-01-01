@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://gin-rai-d.web.app/sitemap.xml
+Sitemap: https://gin.rai-dee.com/sitemap.xml

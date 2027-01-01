@@ -11,7 +11,7 @@ export function SeoSchema({ promotions }: SeoSchemaProps) {
     const origin =
       typeof window !== 'undefined'
         ? window.location.origin
-        : 'https://gin-rai-d.web.app'
+        : 'https://gin.rai-dee.com'
 
     const schema = {
       '@context': 'https://schema.org',
