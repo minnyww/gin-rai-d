@@ -41,3 +41,26 @@ active: true
 terms:
   - ใส่โค้ด LMGIFT หรือ HNY2027 ก่อนยืนยันออเดอร์
   - กดเปิดลิงก์เพื่อตรวจสอบเงื่อนไขและสิทธิ์คงเหลือในแอป LINE MAN
+
+---
+
+id: lineman-kfc-jan3
+title: KFC ลดแรงที่ LINE MAN ทุกเมนู ถึงวันที่ 3 นี้เท่านั้น
+subtitle: ดีลเด็ดลดปังที่ LINE MAN เท่านั้น ชิคแอนด์แชร์ทีมแซ่บ 99.- ชุดอิ่มคุ้ม 3 149.- แซนเดอร์จัดให้ 179.- และไก่จุใจ 339.-
+platform: LINE MAN
+category: ของทอดทานเล่น
+discountLabel: เริ่ม 99฿
+discountSummary: ถึง 3 ม.ค.
+minSpend: 0
+link: https://lin.ee/W82PmRP?lmaff=1
+imageUrl: /images/kfc-lineman.jpg
+pastel: pink
+expiresAt: 2027-01-03
+featured: true
+active: true
+terms:
+  - ชิคแอนด์แชร์ทีมแซ่บ 99 บาท (ปกติ 165 บาท)
+  - ชุดอิ่มคุ้ม 3 149 บาท (ปกติ 224 บาท)
+  - แซนเดอร์จัดให้ 179 บาท (ปกติ 275 บาท)
+  - ไก่จุใจ 339 บาท (ปกติ 555 บาท)
+  - โปรโมชั่นถึงวันที่ 3 ม.ค. 2027 นี้เท่านั้น
