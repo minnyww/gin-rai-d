@@ -64,3 +64,22 @@ terms:
   - แซนเดอร์จัดให้ 179 บาท (ปกติ 275 บาท)
   - ไก่จุใจ 339 บาท (ปกติ 555 บาท)
   - โปรโมชั่นถึงวันที่ 3 ม.ค. 2027 นี้เท่านั้น
+
+---
+
+id: shopee-bk-1get1-79
+title: Burger King 1 แถม 1 แค่ 79.- เท่านั้น
+subtitle: แตะเปิดลิงก์เพื่อเก็บสิทธิ์และเช็กเมนูที่ร่วมรายการในแอป ShopeeFood
+platform: ShopeeFood
+category: เบอร์เกอร์
+discountLabel: 1 แถม 1
+discountSummary: แค่ 79฿
+minSpend: 0
+link: https://spf.shopee.co.th/AUwoD3xhTM
+imageUrl: /images/promo-burger.jpg
+pastel: cream
+expiresAt:
+featured: true
+active: true
+terms:
+  - สิทธิ์คงเหลือและสาขาที่ร่วมรายการขึ้นอยู่กับเงื่อนไขในแอป ShopeeFood
