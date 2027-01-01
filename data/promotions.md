@@ -13,8 +13,8 @@ discountLabel: ลด 40%
 discountSummary: ทั้งวัน
 minSpend: 0
 link: https://lin.ee/wNuPWT6?lmaff=1
-imageUrl: /images/promo-burger.jpg
-pastel: cream
+imageUrl: /images/lineman-40.svg
+pastel: mint
 expiresAt:
 featured: true
 active: true
@@ -33,8 +33,8 @@ discountSummary: รับปีใหม่
 code: LMGIFT, HNY2027
 minSpend: 0
 link: https://lin.ee/wNuPWT6?lmaff=1
-imageUrl: /images/promo-pizza.jpg
-pastel: pink
+imageUrl: /images/lineman-50.svg
+pastel: mint
 expiresAt:
 featured: true
 active: true

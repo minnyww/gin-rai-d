@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" rx="48" fill="#00B900"/>
+  <circle cx="515" cy="95" r="140" fill="#FFFFFF" fill-opacity="0.14"/>
+  <circle cx="70" cy="520" r="165" fill="#043915" fill-opacity="0.18"/>
+  <rect x="44" y="44" width="168" height="48" rx="24" fill="#FFFFFF"/>
+  <text x="128" y="75" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans Thai, sans-serif" font-size="22" font-weight="800" fill="#009B00" letter-spacing="0.5">LINE MAN</text>
+  <text x="300" y="295" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="168" font-weight="800" fill="#FFFFFF" letter-spacing="-6">40%</text>
+  <rect x="195" y="328" width="210" height="48" rx="24" fill="#0D181C"/>
+  <text x="300" y="361" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans Thai, sans-serif" font-size="26" font-weight="700" fill="#7CFFB2">ลดทั้งวัน</text>
+  <text x="300" y="468" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF" fill-opacity="0.96">สั่งได้ทุกมื้อ ไม่ต้องรอเวลา</text>
+  <text x="300" y="512" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="21" font-weight="500" fill="#FFFFFF" fill-opacity="0.82">แตะเพื่อรับสิทธิ์ในแอป</text>
+</svg>
